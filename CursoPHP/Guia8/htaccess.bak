@@ -1,0 +1,11 @@
+# Al entrar a la carpeta del proyecto, lleva directo a public/ (Front Controller)
+RewriteEngine On
+RewriteRule ^$ %{REQUEST_URI}public/ [R=302,L]
+
+# Bloquea el acceso desde el navegador a las carpetas internas del proyecto
+RewriteRule ^(config|controllers|models|views)(/|$) - [F,L]
+
+# Bloquea el script de la base de datos y la documentación
+<FilesMatch "\.(sql|md)$">
+    Require all denied
+</FilesMatch>
