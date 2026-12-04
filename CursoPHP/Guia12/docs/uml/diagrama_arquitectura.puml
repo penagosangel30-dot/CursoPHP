@@ -1,0 +1,18 @@
+@startuml diagrama_arquitectura
+' Guía 12 - Diagrama de Arquitectura MVC
+actor Usuario
+
+package "MVC" {
+    rectangle "Vista\nregistro.php\nlogin.php\ndashboard.php" as Vista
+    rectangle "FormularioController\nAuthController" as Controladores
+    rectangle "UsuarioModel" as Modelo
+    rectangle "Conexion PDO" as Conexion
+    database "MySQL\nusuarios" as BD
+}
+
+Usuario --> Vista
+Vista --> Controladores
+Controladores --> Modelo
+Modelo --> Conexion
+Conexion --> BD
+@enduml

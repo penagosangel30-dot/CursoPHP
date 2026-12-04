@@ -1,0 +1,50 @@
+@startuml diagrama_clases_create
+' Guía 11 - Diagrama de Clases (Herencia y Responsabilidades en Persistencia)
+skinparam classAttributeIconSize 0
+
+package "Controllers" {
+    class FormularioController {
+        +{static} registrarUsuarioController(): void
+    }
+}
+
+package "Config & Database" {
+    class Conexion {
+        #conectar(): PDO
+    }
+}
+
+package "Views" {
+    class PlantillaView << (V,#FFD54F) >> {
+        +renderizar(): void
+    }
+}
+
+package "Models" {
+    class UsuarioModel {
+        +{static} registrarUsuarioModel(tabla: string, datos: array): bool
+    }
+}
+
+note top of Conexion
+    Clase base que encapsula
+    la instancia PDO con manejo
+    de excepciones PDOException.
+end note
+
+note right of FormularioController
+    Captura $_POST, aplica filter_input(),
+    cifra la clave con password_hash()
+    y efectúa la redirección PRG.
+end note
+
+note right of UsuarioModel
+    Prepara la sentencia INSERT INTO,
+    ejecuta bindParam() con PDO::PARAM_STR
+    y retorna un booleano de confirmación.
+end note
+
+FormularioController ..> PlantillaView : incluye vistas
+FormularioController ..> UsuarioModel : invoca métodos
+Conexion <|-- UsuarioModel : hereda (extends)
+@enduml

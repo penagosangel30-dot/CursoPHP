@@ -1,0 +1,38 @@
+@startuml diagrama_clases_perfil
+' Guía 10 - Taller 8.3, Ejercicio 3:
+' Diagrama de clases con la inclusión del nuevo controlador PerfilController
+
+namespace App.Controllers {
+    class FormularioController {
+        + cargarPlantilla(): void
+        + traerPaginaController(): void
+    }
+
+    class PerfilController {
+        - conexion: Conexion
+        + __construct()
+        + mostrarPerfil(): void
+        + obtenerDatosPerfil(idUsuario: int): ?array
+    }
+}
+
+namespace App.Models {
+    class Conexion {
+        - host: string
+        - dbName: string
+        - user: string
+        - password: string
+        - charset: string
+        + conectar(): ?PDO
+    }
+
+    class Enlaces {
+        + {static} obtenerRutaModulo(enlace: string): string
+    }
+}
+
+App.Controllers.FormularioController ..> App.Models.Enlaces : invoca estáticamente
+App.Controllers.FormularioController ..> App.Models.Conexion : instanciará para consultas
+App.Controllers.PerfilController --> App.Models.Conexion : usa para consultar el perfil
+App.Controllers.PerfilController ..> App.Models.Enlaces : obtiene la vista perfil.php
+@enduml

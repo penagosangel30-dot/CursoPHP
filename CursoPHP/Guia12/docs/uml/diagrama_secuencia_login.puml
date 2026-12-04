@@ -1,0 +1,59 @@
+@startuml diagrama_secuencia_login
+' Guía 12 - Diagrama de Secuencia UML: Flujo de Autenticación y Control de Sesión
+' Los nombres de métodos y vistas coinciden con el código del proyecto:
+'   obtenerPorEmail() (en la figura de la guía: buscarPorEmail)
+'   SessionGuard::proteger() (en la figura de la guía: verificarSesion)
+'   dashboard.php (en la figura de la guía: panel.php)
+autonumber
+skinparam sequenceMessageAlign left
+
+actor "Usuario / Navegador" as U
+participant "index.php\n(FrontController)" as FC
+participant "AuthController\n(Controlador)" as AC
+participant "UsuarioModel\n(Modelo)" as UM
+database "Base de Datos\n(MySQL / PDO)" as DB
+participant "SessionGuard\n(Middleware)" as SG
+
+== 1. Procesamiento de Credenciales (Login) ==
+
+U -> FC : POST /index.php?action=validarLogin (email, password)
+activate FC
+FC -> AC : login()
+activate AC
+AC -> UM : obtenerPorEmail(string email)
+activate UM
+UM -> DB : prepare("SELECT id, usuario, email, password\nFROM usuarios WHERE email = :email LIMIT 1")
+DB --> UM : PDOStatement
+UM -> DB : bindParam(':email') + execute()
+DB --> UM : Resultado (Fila / false)
+UM -> UM : fetch(PDO::FETCH_ASSOC)
+UM --> AC : array datosUsuario / false
+deactivate UM
+
+alt Usuario No Encontrado o Contraseña Inválida (password_verify == false)
+    AC --> U : Redirect: index.php?action=login&error=invalid_credentials
+else Autenticación Exitosa
+    AC -> AC : SessionGuard::iniciarSesion() / session_start()
+    AC -> AC : session_regenerate_id(true)
+    AC -> AC : $_SESSION['user_id'], ['user_name'], ['user_email']
+    AC -> AC : $_SESSION['is_logged'] = true
+    AC --> FC : Redirect: index.php?action=dashboard
+end
+deactivate AC
+deactivate FC
+
+== 2. Acceso a Vista Protegida (Dashboard) ==
+
+U -> FC : GET /index.php?action=dashboard
+activate FC
+FC -> SG : proteger()
+activate SG
+alt Sesión No Válida (empty($_SESSION['is_logged']))
+    SG --> U : Redirect: index.php?action=login&error=unauthorized
+else Sesión Activa y Válida
+    SG --> FC : Acceso Permitido (True)
+    FC --> U : Renderizar Vista Dashboard (dashboard.php)
+end
+deactivate SG
+deactivate FC
+@enduml

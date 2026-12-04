@@ -1,0 +1,58 @@
+@startuml diagrama_paquetes
+' Guía 10 - 7.1 Diagrama de Paquetes: Arquitectura Modular MVC
+skinparam packageStyle rectangle
+skinparam componentStyle uml2
+
+package "Proyecto MVC PHP 8.x" {
+
+    [index.php (Front Controller)] as Index
+
+    package "Config Layer" {
+        [Database] as Database
+    }
+
+    package "Controllers Layer" {
+        [FormularioController] as FC
+        [PaginasController] as PC
+    }
+
+    package "Models Layer" {
+        [Conexion] as Conexion
+        [Enlaces] as Enlaces
+    }
+
+    package "Views Layer" {
+        [template.php (Layout)] as Template
+
+        package "modules" {
+            [nav.php] as Nav
+            [inicio.php] as Inicio
+            [registro.php] as Registro
+            [ingreso.php] as Ingreso
+            [usuarios.php] as Usuarios
+            [perfil.php] as Perfil
+            [contacto.php] as Contacto
+            [salir.php] as Salir
+            [error404.php] as Error404
+        }
+    }
+}
+
+Index --> FC : Instancia
+FC ..> Conexion : Utiliza datos
+FC --> Enlaces : Solicita ruta
+FC --> Template : Carga
+Template --> FC : Llama a traerPaginaController()
+Template --> Nav : Incluye
+Nav --> PC : Consulta página activa
+Conexion ..> Database : Alternativa Singleton
+
+Enlaces ..> Inicio : Mapea
+Enlaces ..> Registro : Mapea
+Enlaces ..> Ingreso : Mapea
+Enlaces ..> Usuarios : Mapea
+Enlaces ..> Perfil : Mapea
+Enlaces ..> Contacto : Mapea
+Enlaces ..> Salir : Mapea
+Enlaces ..> Error404 : Mapea
+@enduml

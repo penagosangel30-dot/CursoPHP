@@ -1,0 +1,24 @@
+@startuml diagrama_clases
+' Guía 10 - 7.2 Diagrama de Clases: Conexión y Navegación
+
+class FormularioController {
+    + cargarPlantilla(): void
+    + traerPaginaController(): void
+}
+
+class Conexion {
+    - host: string
+    - dbName: string
+    - user: string
+    - password: string
+    - charset: string
+    + conectar(): ?PDO
+}
+
+class Enlaces {
+    + {static} obtenerRutaModulo(enlace: string): string
+}
+
+FormularioController ..> Conexion : instanciará para consultas
+FormularioController ..> Enlaces : invoca estáticamente
+@enduml
