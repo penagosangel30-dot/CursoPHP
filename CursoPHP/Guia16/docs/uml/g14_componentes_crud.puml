@@ -1,0 +1,55 @@
+@startuml diagrama_componentes_crud
+' Guía 14 - Gráfica 18. Diagrama de Componentes UML - Arquitectura MVC CRUD Completa
+title Arquitectura MVC Actual del Proyecto
+
+package "Capa de Control (Controllers)" {
+    [AuthController] as Auth
+    [FrontController (index.php)] as Front
+    [UsuarioController] as UC
+    [FormularioController] as FC
+}
+
+package "Capa de Modelo y Datos (Models)" {
+    [UsuarioModel] as UM
+    [Conexion (PDO)] as Conexion
+}
+
+database "MySQL Database" {
+    [Tabla: usuarios] as Tabla
+}
+
+package "Capa de Presentación (Views)" {
+    [template.php] as Template
+    [dashboard.php] as Dashboard
+    [login.php] as Login
+    [editar.php] as Editar
+    [usuarios.php] as Usuarios
+    [registro.php] as Registro
+}
+
+package "Seguridad (Middleware)" {
+    [SessionGuard] as Guard
+}
+
+Front --> FC
+FC --> Template : carga plantilla
+FC --> Dashboard : renderiza
+FC --> Login : renderiza
+FC --> Editar : precarga
+FC --> Usuarios : renderiza
+
+Login ..> Auth : autentica
+Editar ..> UC : actualizar
+Usuarios ..> UC : listar / eliminar
+Registro ..> UC : registrar
+
+Auth --> UM
+UC --> UM
+UM --> Conexion
+Conexion --> Tabla
+
+Auth --> Guard
+Dashboard ..> Guard : protege
+Editar ..> Guard : protege
+Usuarios ..> Guard : protege
+@enduml
