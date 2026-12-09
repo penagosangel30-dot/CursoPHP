@@ -1,0 +1,45 @@
+@startuml g15_arquitectura_refactorizada
+' Guía 15 - Gráfica 7. Diagrama de Arquitectura MVC Refactorizada
+title Arquitectura MVC Refactorizada
+
+actor Usuario
+
+package "Controladores" {
+    [RouterController] as Router
+    [FormularioController] as FC
+    [AuthController] as Auth
+    [UsuarioController] as UC
+}
+
+package "Vista (Views)" {
+    [registro.php] as Registro
+    [login.php] as Login
+    [template.php] as Template
+    [dashboard.php] as Dashboard
+    [usuarios.php] as Usuarios
+    [editar.php] as Editar
+}
+
+package "Middleware" {
+    [SessionGuard] as Guard
+}
+
+package "Modelo" {
+    [UsuarioModel] as UM
+    [Conexion PDO] as Conexion
+}
+
+database "MySQL\nusuarios" as BD
+
+Usuario --> Router
+Router --> FC
+Router --> Auth
+Router --> UC
+FC --> Template
+Auth --> Guard
+Auth --> UM
+UC --> UM
+UM --> Conexion
+Conexion --> BD
+Dashboard ..> Guard : protege
+@enduml
