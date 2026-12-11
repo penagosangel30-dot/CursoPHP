@@ -1,0 +1,44 @@
+@startuml g15_estructura_fisica
+' Guía 15 - Gráfica 8. Estructura Física Refactorizada
+title Estructura Física del Proyecto Refactorizado
+skinparam packageStyle folder
+
+package "proyecto_mvc" {
+
+    package "controllers" {
+        artifact "RouterController.php"
+        artifact "FormularioController.php"
+        artifact "UsuarioController.php"
+        artifact "AuthController.php"
+    }
+
+    package "models" {
+        artifact "Conexion.php"
+        artifact "Enlaces.php"
+        artifact "UsuarioModel.php"
+    }
+
+    package "middleware" {
+        artifact "SessionGuard.php"
+    }
+
+    package "helpers" {
+        artifact "helpers.php"
+    }
+
+    package "views" {
+        package "modules" {
+            artifact "nav.php"
+            artifact "registro.php"
+            artifact "login.php"
+            artifact "dashboard.php"
+            artifact "usuarios.php"
+            artifact "editar.php"
+            artifact "error404.php"
+        }
+        artifact "template.php"
+    }
+
+    artifact "index.php"
+}
+@enduml

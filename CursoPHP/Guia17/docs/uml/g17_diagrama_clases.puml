@@ -1,0 +1,56 @@
+@startuml g17_diagrama_clases
+' Guía 17 - Gráfica 5. Diagrama de Clases y Asociación N:M
+title Diagrama de Clases - Relación Muchos a Muchos
+skinparam classAttributeIconSize 0
+
+class ProductoController {
+    +obtenerCategoriasController(): array
+    +registrarProductoController(): void
+    +listarProductosConProveedoresController(): array
+    +obtenerProductoPorIdController(id: int): array|false
+    +obtenerProveedoresAsignadosController(id: int): array
+    +actualizarProductoController(): void
+    +eliminarProductoController(id: int): bool
+}
+
+class ProveedorController {
+    +{static} registrarProveedorController(): void
+    +{static} listarProveedoresController(): array
+    +{static} obtenerProveedorPorIdController(id: int): array|false
+    +{static} actualizarProveedorController(): void
+    +{static} eliminarProveedorController(id: int): bool
+}
+
+class CategoriaModel {
+    +obtenerCategoriasModel(): array
+}
+
+class ProductoModel {
+    +{static} registrarProductoProveedoresModel(datos: array, proveedoresIds: array): bool
+    +{static} obtenerTodosProductosConProveedoresModel(): array
+    +{static} obtenerProductoPorIdModel(id: int): array|false
+    +{static} obtenerProveedoresAsignadosModel(productoId: int): array
+    +{static} actualizarProductosConProveedoresModel(datos: array, proveedoresIds: array): bool
+    +{static} eliminarProductoModel(id: int): bool
+}
+
+class ProveedorModel {
+    +registrarProveedorModel(datos: array): bool
+    +obtenerTodosProveedoresModel(): array
+    +obtenerProveedorPorIdModel(id: int): array|false
+    +actualizarProveedorModel(id: int, datos: array): bool
+    +eliminarProveedorModel(id: int): bool
+}
+
+class "producto_proveedor\n(tabla pivote)" as Pivote <<entity>> {
+    producto_id: int
+    proveedor_id: int
+}
+
+ProductoController ..> CategoriaModel
+ProductoController --> ProductoModel
+ProveedorController --> ProveedorModel
+
+ProductoModel "1" -- "0..*" Pivote : registra / sincroniza
+ProveedorModel "1" -- "0..*" Pivote : es referenciado
+@enduml

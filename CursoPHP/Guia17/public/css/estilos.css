@@ -1,0 +1,482 @@
+/* ==========================================================
+   Estilos base - Sistema Web MVC ADSO
+   ========================================================== */
+
+:root {
+    --verde-sena: #39a900;
+    --verde-oscuro: #2b7d00;
+    --azul-oscuro: #00324d;
+    --gris-fondo: #f4f6f8;
+    --gris-borde: #d9dee3;
+    --texto: #1f2933;
+    --texto-suave: #52606d;
+    --error: #c62828;
+    --error-fondo: #fdecea;
+    --exito-fondo: #e9f7e1;
+    --radio: 8px;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background: var(--gris-fondo);
+    color: var(--texto);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.container {
+    width: 100%;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+/* ---------- Cabecera ---------- */
+header {
+    background: var(--azul-oscuro);
+    color: #fff;
+    padding: 1.25rem 1rem;
+}
+
+header h1 {
+    font-size: 1.5rem;
+    font-weight: 600;
+}
+
+.usuario-sesion {
+    font-size: 0.9rem;
+    opacity: 0.9;
+}
+
+/* ---------- Menú de navegación ---------- */
+.navegacion-principal {
+    background: var(--verde-sena);
+}
+
+.navegacion-principal ul {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 960px;
+    margin: 0 auto;
+}
+
+.navegacion-principal a {
+    display: block;
+    padding: 0.85rem 1rem;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: background 0.2s;
+}
+
+.navegacion-principal .nav-derecha {
+    margin-left: auto;
+}
+
+/* Botón "Cerrar sesión" dentro del menú */
+.navegacion-principal a.btn-danger {
+    margin: 0.4rem 0;
+    padding: 0.45rem 1rem;
+}
+
+.navegacion-principal a.btn-danger:hover {
+    background: #8e1c1c;
+}
+
+.navegacion-principal a:not(.btn):hover,
+.navegacion-principal a:not(.btn):focus-visible,
+.navegacion-principal a.activo {
+    background: var(--verde-oscuro);
+}
+
+/* ---------- Contenido principal ---------- */
+.contenedor-principal {
+    flex: 1;
+    width: 100%;
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.contenedor-principal > section,
+.contenedor-principal > div {
+    background: #fff;
+    border: 1px solid var(--gris-borde);
+    border-radius: var(--radio);
+    padding: 2rem;
+}
+
+.contenedor-principal > section h2 {
+    color: var(--azul-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.contenedor-principal > section > p {
+    color: var(--texto-suave);
+    margin-bottom: 1.5rem;
+}
+
+.contenedor-principal > section a:not(.btn) {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+}
+
+/* Vista de error */
+.contenedor-principal > section.error {
+    border-left: 6px solid var(--error);
+}
+
+.contenedor-principal > section.error h2 {
+    color: var(--error);
+}
+
+/* Lista y separador del dashboard */
+.contenedor-principal > div h2 {
+    color: var(--azul-oscuro);
+    margin-bottom: 0.5rem;
+}
+
+.contenedor-principal > div ul {
+    margin: 0.5rem 0 1rem 1.5rem;
+}
+
+.contenedor-principal > div hr {
+    border: none;
+    border-top: 1px solid var(--gris-borde);
+    margin: 1rem 0;
+}
+
+.texto-ayuda {
+    margin-top: 1rem;
+    color: var(--texto-suave);
+}
+
+/* ---------- Tarjetas (inicio) ---------- */
+.tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.tarjeta {
+    border: 1px solid var(--gris-borde);
+    border-top: 4px solid var(--verde-sena);
+    border-radius: var(--radio);
+    padding: 1rem;
+}
+
+.tarjeta h3 {
+    color: var(--azul-oscuro);
+    margin-bottom: 0.25rem;
+}
+
+/* ---------- Formularios ---------- */
+.contenedor-principal form {
+    display: flex;
+    flex-direction: column;
+    gap: 0.4rem;
+    max-width: 420px;
+    margin-top: 1rem;
+}
+
+.contenedor-principal form > div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+    margin-bottom: 0.5rem;
+}
+
+.contenedor-principal form label {
+    font-weight: 600;
+}
+
+.contenedor-principal form input,
+.contenedor-principal form textarea {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    font: inherit;
+}
+
+.contenedor-principal form input:focus,
+.contenedor-principal form textarea:focus {
+    outline: 2px solid var(--verde-sena);
+    border-color: var(--verde-sena);
+}
+
+.contenedor-principal form .campo-invalido {
+    border-color: var(--error);
+}
+
+/* ---------- Botones ---------- */
+.btn,
+.contenedor-principal form button {
+    display: inline-block;
+    margin-top: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    border: none;
+    border-radius: 6px;
+    font: inherit;
+    font-weight: 600;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.btn-primary,
+.contenedor-principal form button {
+    background: var(--verde-sena);
+    color: #fff;
+}
+
+.btn-primary:hover,
+.contenedor-principal form button:hover {
+    background: var(--verde-oscuro);
+}
+
+.btn-danger {
+    background: var(--error);
+    color: #fff;
+}
+
+.btn-danger:hover {
+    background: #8e1c1c;
+}
+
+.btn-secundario {
+    background: #fff;
+    color: var(--verde-oscuro);
+    border: 2px solid var(--verde-sena);
+    margin-left: 0.5rem;
+}
+
+/* ---------- Alertas (mensajes del controlador) ---------- */
+.alerta {
+    max-width: 420px;
+    margin: 1rem 0;
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    font-weight: 500;
+}
+
+.alerta-error {
+    background: var(--error-fondo);
+    border-left: 5px solid var(--error);
+    color: var(--error);
+}
+
+.alerta-exito {
+    background: var(--exito-fondo);
+    border-left: 5px solid var(--verde-sena);
+    color: var(--verde-oscuro);
+}
+
+.mensaje-formulario {
+    min-height: 1.5rem;
+    font-weight: 500;
+}
+
+.mensaje-formulario.ok {
+    color: var(--verde-oscuro);
+}
+
+.mensaje-formulario.error {
+    color: var(--error);
+}
+
+/* ---------- Tabla (usuarios) ---------- */
+.tabla-contenedor {
+    overflow-x: auto;
+}
+
+.tabla {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.tabla th,
+.tabla td {
+    padding: 0.7rem;
+    border-bottom: 1px solid var(--gris-borde);
+    text-align: left;
+}
+
+.tabla th {
+    background: var(--azul-oscuro);
+    color: #fff;
+}
+
+.tabla-vacia {
+    text-align: center;
+    color: var(--texto-suave);
+}
+
+/* ---------- Perfil ---------- */
+.perfil {
+    display: grid;
+    grid-template-columns: max-content 1fr;
+    gap: 0.5rem 1.5rem;
+}
+
+.perfil dt {
+    font-weight: 600;
+}
+
+/* ---------- Pie de página ---------- */
+footer {
+    background: var(--azul-oscuro);
+    color: #fff;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+    header {
+        padding: 1rem;
+    }
+
+    .navegacion-principal a {
+        padding: 0.7rem 0.75rem;
+    }
+
+    .contenedor-principal > section {
+        padding: 1.25rem;
+    }
+}
+
+/* ---------- Listado de usuarios (Guía 13) ---------- */
+.tabla td a {
+    color: var(--verde-oscuro);
+    font-weight: 600;
+}
+
+.tabla tbody tr:nth-child(even) {
+    background: var(--gris-fondo);
+}
+
+.tabla tbody tr:hover {
+    background: var(--exito-fondo);
+}
+
+/* ---------- Formulario de edición (Guía 14) ---------- */
+.contenedor-principal form .btn-secundario {
+    margin-left: 0;
+    text-align: center;
+}
+
+.tabla td a[href*="action=borrar"] {
+    color: var(--error);
+}
+
+/* ---------- Guía 16: categorías y productos ---------- */
+.contenedor-principal form select {
+    padding: 0.6rem 0.75rem;
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    font: inherit;
+    background: #fff;
+}
+
+.contenedor-principal form select:focus {
+    outline: 2px solid var(--verde-sena);
+    border-color: var(--verde-sena);
+}
+
+.contenedor-principal > section h3 {
+    color: var(--azul-oscuro);
+    margin: 2rem 0 0.75rem;
+}
+
+.contenedor-principal > section > p .btn {
+    margin: 0.5rem 0 1rem;
+}
+
+/* ---------- Guía 17: menú desplegable (Productos / Proveedores) ---------- */
+.navegacion-principal .nav-desplegable {
+    position: relative;
+}
+
+.navegacion-principal .submenu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 20;
+    min-width: 210px;
+    max-width: none;
+    margin: 0;
+    padding: 0.25rem 0;
+    flex-direction: column;
+    background: var(--verde-oscuro);
+    border-radius: 0 0 6px 6px;
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.18);
+}
+
+.navegacion-principal .nav-desplegable:hover > .submenu,
+.navegacion-principal .nav-desplegable:focus-within > .submenu {
+    display: flex;
+}
+
+.navegacion-principal .submenu a {
+    padding: 0.65rem 1rem;
+    white-space: nowrap;
+}
+
+.navegacion-principal .submenu a:hover,
+.navegacion-principal .submenu a:focus-visible {
+    background: #1f5c00;
+}
+
+/* ---------- Guía 17: checkboxes proveedores[] ---------- */
+.contenedor-principal form fieldset.grupo-checkbox {
+    border: 1px solid var(--gris-borde);
+    border-radius: 6px;
+    padding: 0.75rem 1rem;
+    margin: 0.5rem 0;
+}
+
+.contenedor-principal form fieldset.grupo-checkbox legend {
+    font-weight: 600;
+    padding: 0 0.4rem;
+    color: var(--azul-oscuro);
+}
+
+.contenedor-principal form fieldset.grupo-checkbox label {
+    font-weight: 400;
+    padding: 0.25rem 0;
+    cursor: pointer;
+}
+
+.contenedor-principal form fieldset.grupo-checkbox input[type="checkbox"] {
+    margin-right: 0.4rem;
+    accent-color: var(--verde-sena);
+}
+
+.contenedor-principal hr {
+    border: none;
+    border-top: 1px solid var(--gris-borde);
+    margin: 1rem 0;
+}
+
+.tabla td.sin-salto,
+.tabla td.acciones {
+    white-space: nowrap;
+}
+
+.tabla td.acciones a + a {
+    margin-left: 0.4rem;
+}
+
+.tabla td.correo {
+    overflow-wrap: anywhere;
+}

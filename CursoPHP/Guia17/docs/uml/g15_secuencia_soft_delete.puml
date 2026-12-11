@@ -1,0 +1,24 @@
+@startuml g15_secuencia_soft_delete
+' Guía 15 - Gráfica 10. Diagrama de Secuencia de Soft Delete (actualizado)
+' Se agrega SessionGuard::proteger(), que el código ejecuta antes de eliminar.
+
+actor Usuario
+participant "usuarios.php" as Vista
+participant "RouterController" as Router
+participant "SessionGuard" as Guard
+participant "UsuarioController" as UC
+participant "UsuarioModel" as UM
+database "MySQL" as BD
+
+Usuario -> Vista : Clic Eliminar (confirmar)
+Vista -> Router : action=borrar&id=4
+Router -> Guard : proteger()
+Guard --> Router : sesión válida
+Router -> UC : eliminarUsuario(4)
+UC -> UM : eliminarUsuario(4)
+UM -> BD : UPDATE usuarios\nSET activo = 0
+BD --> UM : OK
+UM --> UC : true
+UC --> Router : true
+Router --> Vista : Redirección usuarios
+@enduml

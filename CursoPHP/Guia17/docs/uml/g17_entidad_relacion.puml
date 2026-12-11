@@ -1,0 +1,50 @@
+@startuml g17_entidad_relacion
+' Guía 17 - Gráfica 3. Modelo Entidad Relación del Proyecto
+title Modelo Entidad Relación - Productos N:M Proveedores
+hide circle
+skinparam linetype ortho
+
+entity "categorias" as categorias {
+    * id : INT <<PK>>
+    --
+    * nombre : VARCHAR(100) <<UNIQUE>>
+    descripcion : TEXT
+    estado : TINYINT(1)
+    created_at : TIMESTAMP
+}
+
+entity "productos" as productos {
+    * id : INT <<PK>>
+    --
+    * categoria_id : INT <<FK>>
+    * codigo : VARCHAR(50) <<UNIQUE>>
+    * nombre : VARCHAR(150)
+    * precio : DECIMAL(10,2)
+    * stock : INT
+    estado : TINYINT(1)
+    created_at : TIMESTAMP
+}
+
+entity "producto_proveedor" as pivote {
+    * producto_id : INT <<PK, FK>>
+    * proveedor_id : INT UNSIGNED <<PK, FK>>
+    --
+    created_at : TIMESTAMP
+}
+
+entity "proveedores" as proveedores {
+    * id : INT UNSIGNED <<PK>>
+    --
+    * nit : VARCHAR(20) <<UNIQUE>>
+    * razon_social : VARCHAR(150)
+    telefono : VARCHAR(20)
+    email : VARCHAR(100)
+    * estado : TINYINT(1)
+    created_at : TIMESTAMP
+    updated_at : TIMESTAMP
+}
+
+categorias ||..o{ productos : "1:N\nfk_productos_categorias"
+productos ||--o{ pivote : "fk_pp_producto\nON DELETE CASCADE"
+proveedores ||--o{ pivote : "fk_pp_proveedor\nON DELETE CASCADE"
+@enduml

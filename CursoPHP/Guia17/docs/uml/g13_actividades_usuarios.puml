@@ -1,0 +1,30 @@
+@startuml diagrama_actividades_usuarios
+' Guía 13 - Gráfica 1. Diagrama de Actividades: consultar usuarios
+title Diagrama de Actividades MVC - Listado de Usuarios
+
+start
+:Usuario accede a Usuarios;
+:FormularioController
+resuelve la navegación;
+:Enlaces.php localiza
+views/modules/usuarios.php;
+:usuarios.php;
+:Solicita datos al
+UsuarioController;
+:UsuarioController;
+:Invoca UsuarioModel;
+:UsuarioModel;
+:Conecta mediante PDO;
+:Consulta tabla usuarios;
+if (Registros encontrados?) then (Sí)
+    :Retorna colección
+    de usuarios;
+    :Renderiza tabla HTML;
+else (No)
+    :Retorna array vacío;
+    :Muestra mensaje
+    "No hay usuarios registrados";
+endif
+:Enviar respuesta al navegador;
+stop
+@enduml

@@ -1,0 +1,44 @@
+@startuml g16_diagrama_clases
+' Guía 16 - Gráfica 3. Diagrama de Clases y Asociación UML (relación 1:N)
+' Los métodos coinciden con el código del proyecto.
+skinparam classAttributeIconSize 0
+
+package "Controllers" {
+    class ProductoController {
+        +mostrarFormularioCrear(): array
+        +registrarProductoController(): void
+        +listarProductosConCategoriasController(): array
+        -validarProducto(datos: array): ?string
+    }
+
+    class CategoriaController {
+        +{static} registrarCategoriaController(): void
+        +{static} listarCategoriasActController(): array
+    }
+}
+
+package "Models" {
+    class CategoriaModel {
+        +registrarCategoriaModel(tabla: string, datos: array): string
+        +obtenerCategoriasModel(): array
+    }
+
+    class ProductoModel {
+        +registrarProductoModel(tabla: string, datos: array): bool
+        +listarProductosConCategoriasModel(): array
+    }
+
+    class Conexion {
+        +conectar(): ?PDO
+    }
+}
+
+ProductoController ..> CategoriaModel : usa para select
+ProductoController ..> ProductoModel : usa para CRUD
+CategoriaController ..> CategoriaModel : usa para CRUD
+
+CategoriaModel "1" -- "0..*" ProductoModel : relaciona en BD
+
+CategoriaModel --|> Conexion
+ProductoModel --|> Conexion
+@enduml

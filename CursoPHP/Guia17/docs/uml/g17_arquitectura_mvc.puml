@@ -1,0 +1,40 @@
+@startuml g17_arquitectura_mvc
+' Guía 17 - Gráfica 4. Diagrama de Arquitectura de MVC Productos y Proveedores
+title Arquitectura MVC - Productos y Proveedores
+
+actor Usuario
+
+package "Views" {
+    [producto_registrar.php] as VReg
+    [producto_editar.php] as VEdit
+    [producto_listado.php] as VList
+}
+
+package "Controllers" {
+    [ProductoController] as PC
+    [ProveedorController] as PrC
+}
+
+package "Models" {
+    [ProductoModel] as PM
+    [ProveedorModel] as PrM
+    [Conexion PDO] as Conexion
+}
+
+database "MySQL" as BD
+
+Usuario --> VReg
+Usuario --> VEdit
+Usuario --> VList
+
+VReg --> PC
+VEdit --> PC
+VList --> PC
+
+PC --> PM
+PC --> PrM
+
+PM --> Conexion
+PrM --> Conexion
+Conexion --> BD
+@enduml

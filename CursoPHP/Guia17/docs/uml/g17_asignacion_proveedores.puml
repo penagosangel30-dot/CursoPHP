@@ -1,0 +1,19 @@
+@startuml g17_asignacion_proveedores
+' Guía 17 - Gráfica 7. Diagrama de asignación de proveedores a un producto
+title Asignación de Proveedores a un Producto
+
+start
+:Registrar producto;
+:Seleccionar categoría;
+:Seleccionar uno o varios proveedores;
+:Enviar formulario;
+:Insertar producto;
+:Obtener ID generado;
+:Insertar registros en producto_proveedor;
+if (¿Transacción exitosa?) then (Sí)
+    :Confirmar registro;
+else (No)
+    :Rollback();
+endif
+stop
+@enduml

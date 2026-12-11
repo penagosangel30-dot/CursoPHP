@@ -1,0 +1,42 @@
+@startuml diagrama_paquetes
+' Guía 13 - Gráfica 2. Diagrama de paquetes del proyecto MVC
+title Estructura del Proyecto MVC con Autenticación y PDO
+skinparam packageStyle rectangle
+
+package "proyecto_mvc" {
+
+    package "controllers" {
+        [FormularioController.php]
+        [UsuarioController.php]
+        [AuthController.php]
+    }
+
+    package "models" {
+        [Conexion.php]
+        [Enlaces.php]
+        [UsuarioModel.php]
+    }
+
+    package "middleware" {
+        [SessionGuard.php]
+    }
+
+    package "helpers" {
+        [helpers.php]
+    }
+
+    package "views" {
+        package "modules" {
+            [nav.php]
+            [registro.php]
+            [login.php]
+            [dashboard.php]
+            [usuarios.php]
+            [error404.php]
+        }
+        [template.php]
+    }
+
+    [index.php]
+}
+@enduml
